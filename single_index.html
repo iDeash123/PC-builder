@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NZXT Gaming PCs Clone</title>
+    <style>
+        /* --- Сброс стилей и шрифты --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #111;
+        }
+
+        /* --- Переменные цветов NZXT --- */
+        :root {
+            --nzxt-purple: #783afe;
+            --nzxt-dark: #101010;
+            --nzxt-gray: #757575;
+            --nzxt-green: #3d8c43;
+            --nzxt-red: #d32029;
+            --border-color: #e5e5e5;
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            background: #fff;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-right: 40px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-grow: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #111;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- Герой-баннер (Hero Section) --- */
+        .hero {
+            background: linear-gradient(135deg, #2e1a66 0%, #5d32d1 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Эффект звезд (упрощенный) */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .hero p {
+            max-width: 600px;
+            line-height: 1.6;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        /* --- Сетка товаров (Product Grid) --- */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .filters-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--nzxt-gray);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 250px 1fr; /* Сайдбар слева, товары справа */
+            gap: 40px;
+        }
+
+        /* Сайдбар фильтров */
+        .sidebar .filter-group {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Карточки */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+            position: relative;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #e6f4ea;
+            color: var(--nzxt-green);
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .rating {
+            color: var(--nzxt-purple);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .rating span {
+            color: #111;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--nzxt-red);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--nzxt-gray);
+            font-size: 14px;
+        }
+
+        /* Выбор цвета */
+        .color-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .color-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .color-dot.black { background: #000; border: 2px solid #fff; outline: 1px solid #000; }
+        .color-dot.white { background: #fff; }
+
+        /* --- Кнопка чата --- */
+        .chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #8a2be2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+        }
+        
+        /* --- Футер (Упрощенный) --- */
+        footer {
+            background: var(--nzxt-dark);
+            color: #fff;
+            padding: 60px 40px;
+            margin-top: 60px;
+        }
+        
+        .footer-cols {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-col h4 {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col li {
+            margin-bottom: 12px;
+            color: #999;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .footer-col li:hover {
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">NZXT</div>
+        <nav>
+            <a href="#">Gaming PCs</a>
+            <a href="#">PC Components</a>
+            <a href="#">Gaming Gear</a>
+            <a href="#">Community</a>
+            <a href="#">Support</a>
+        </nav>
+        <div class="header-icons">
+            <span>👤</span> <!-- Иконка профиля -->
+            <span>🔍</span> <!-- Иконка поиска -->
+            <span>🛒</span> <!-- Иконка корзины -->
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <h1>Player PCs</h1>
+        <p>Gaming PCs, made simple. Player PCs are prebuilt and performance-tuned for smooth gameplay at 1080p, 1440p, and 4K.</p>
+    </section>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <div class="filters-row">
+            <span>5 products</span>
+            <span>Sort by: Featured ⌄</span>
+        </div>
+
+        <div class="grid">
+            <!-- Сайдбар с фильтрами -->
+            <aside class="sidebar">
+                <div class="filter-group">Price <span>⌄</span></div>
+                <div class="filter-group">Delivery Speed <span>⌄</span></div>
+                <div class="filter-group">Color <span>⌄</span></div>
+                <div class="filter-group">Series <span>⌄</span></div>
+                <div class="filter-group">GPU <span>⌄</span></div>
+            </aside>
+
+            <!-- Список товаров -->
+            <div class="products">
+                
+                <!-- Товар 1: Player One -->
+                <div class="card">
+                    <span class="badge">$200 Off</span>
+                    <div class="card-image">
+                        <!-- Плейсхолдер вместо реальной картинки ПК -->
+                        <img src="https://via.placeholder.com/200x250/eeeeee/cccccc?text=PC+Case+White" alt="Player One">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">Player One</div>
+                        <div class="card-desc">Gaming PC with up to RTX 4060 | Smooth 1080p gameplay</div>
+                        <div class="rating">★★★★☆ <span>4.6 (1,130 Reviews)</span></div>
+                        <div class="price-row">
+                            <span class="current-price">$1,199.00</span>
+                            <span class="old-price">$1,399.00</span>
+                        </div>
+                        <div class="color-selector">
+                            <div class="color-dot black"></div>
+                            <div class="color-dot white"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Товар 2: Player Two -->
+                <div class="card">
+                    <span class="badge">$300 Off</span>
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/200x250/eeeeee/cccccc?text=PC+Case+White" alt="Player Two">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">Player Two</div>
+                        <div class="card-desc">Gaming PC with RTX 4070 | Smooth 1440p gameplay</div>
+                        <div class="rating">★★★★★ <span>4.5 (821 Reviews)</span></div>
+                        <div class="price-row">
+                            <span class="current-price">$1,599.00</span>
+                            <span class="old-price">$1,899.00</span>
+                        </div>
+                        <div class="color-selector">
+                            <div class="color-dot white" style="border: 2px solid #000;"></div>
+                            <div class="color-dot black" style="background: #000;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Товар 3: Player Three -->
+                <div class="card">
+                    <span class="badge">$150 Off</span>
+                    <div class="card-image">
+                        <img src="https://via.placeholder.com/200x250/111111/333333?text=PC+Case+Black" alt="Player Three">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">Player Three</div>
+                        <div class="card-desc">Gaming PC with RTX 4080 | Smooth 4K gameplay</div>
+                        <div class="rating">★★★★☆ <span>4.6 (455 Reviews)</span></div>
+                        <div class="price-row">
+                            <span class="current-price">$2,999.00</span>
+                            <span class="old-price">$3,149.00</span>
+                        </div>
+                        <div class="color-selector">
+                            <div class="color-dot black"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-cols">
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Support</li>
+                    <li>NZXT For Business</li>
+                    <li>Submit a Request</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>About NZXT</h4>
+                <ul>
+                    <li>Company</li>
+                    <li>Careers</li>
+                    <li>Customer Reviews</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <ul>
+                    <li>NZXT x Intel Club</li>
+                    <li>Podcast</li>
+                    <li>Blog</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Store</h4>
+                <ul>
+                    <li>Gaming PCs</li>
+                    <li>PC Components</li>
+                    <li>Gaming Gear</li>
+                </ul>
+            </div>
+        </div>
+        <div style="margin-top: 40px; border-top: 1px solid #333; padding-top: 20px; font-size: 12px; color: #666;">
+            © 2025 NZXT Inc. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Кнопка чата -->
+    <div class="chat-btn">
+        💬
+    </div>
+
+</body>
+</html>
